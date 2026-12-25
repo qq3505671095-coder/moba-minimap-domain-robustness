@@ -1,0 +1,39 @@
+# 基线配置：数据生成、训练与评测参数集中管理，命令行只指定配置路径
+name: baseline
+data_version: 16.23.1
+canvas: 512
+icon_size: [18, 22]
+frames_per_scene: 10
+# 各集合的场景数；每个场景 10 帧，相邻帧随机游走（模拟相邻帧相似）
+splits:
+  train: {scenes: 800}
+  val: {scenes: 100}
+  test: {scenes: 100}
+  ft: {scenes: 30}        # 域偏移微调集
+  test_shift: {scenes: 50}  # 域偏移测试集
+# 遮挡等级 0/1/2/3 的采样概率；none 表示训练集不含遮挡
+occlusion_prob:
+  none: [1, 0, 0, 0]
+  graded: [0.5, 0.25, 0.15, 0.10]
+
+train:
+  model: yolov8n.pt
+  imgsz: 512
+  batch: 16
+  workers: 4
+  epochs: 30
+  optimizer: AdamW
+  lr0: 0.001
+  weight_decay: 0.0005
+  patience: 10
+  seed: 42
+  mosaic: false
+  pretrained: true
+
+eval:
+  conf: 0.001
+  iou: 0.7
+  max_det: 100
+  multi_label: true
+  iou_range: [0.5, 0.95]
+  warmup: 20

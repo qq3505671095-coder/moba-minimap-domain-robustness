@@ -1,0 +1,1079 @@
+{
+  "C_clean": {
+    "thresholds": {
+      "thresholds": [
+        {
+          "threshold": 0.1,
+          "tp": 8800,
+          "fp": 912,
+          "fn": 230,
+          "precision": 0.9060955518945635,
+          "recall": 0.9745293466223699,
+          "f1": 0.9390673353964358
+        },
+        {
+          "threshold": 0.2,
+          "tp": 8781,
+          "fp": 475,
+          "fn": 249,
+          "precision": 0.9486819360414867,
+          "recall": 0.9724252491694352,
+          "f1": 0.9604068686426774
+        },
+        {
+          "threshold": 0.3,
+          "tp": 8751,
+          "fp": 308,
+          "fn": 279,
+          "precision": 0.9660006623247599,
+          "recall": 0.9691029900332226,
+          "f1": 0.9675493393775223
+        },
+        {
+          "threshold": 0.4,
+          "tp": 8716,
+          "fp": 193,
+          "fn": 314,
+          "precision": 0.9783365136378943,
+          "recall": 0.9652270210409746,
+          "f1": 0.9717375550476616
+        },
+        {
+          "threshold": 0.5,
+          "tp": 8678,
+          "fp": 122,
+          "fn": 352,
+          "precision": 0.9861363636363636,
+          "recall": 0.9610188261351053,
+          "f1": 0.9734155916993831
+        },
+        {
+          "threshold": 0.6,
+          "tp": 8636,
+          "fp": 81,
+          "fn": 394,
+          "precision": 0.9907078123207526,
+          "recall": 0.9563676633444075,
+          "f1": 0.9732349129430325
+        },
+        {
+          "threshold": 0.7,
+          "tp": 8593,
+          "fp": 47,
+          "fn": 437,
+          "precision": 0.9945601851851852,
+          "recall": 0.9516057585825027,
+          "f1": 0.9726089417091115
+        },
+        {
+          "threshold": 0.8,
+          "tp": 8515,
+          "fp": 29,
+          "fn": 515,
+          "precision": 0.9966058052434457,
+          "recall": 0.9429678848283499,
+          "f1": 0.969045180380107
+        },
+        {
+          "threshold": 0.9,
+          "tp": 8347,
+          "fp": 12,
+          "fn": 683,
+          "precision": 0.9985644215815289,
+          "recall": 0.9243632336655593,
+          "f1": 0.9600322042670655
+        }
+      ],
+      "reliability": [
+        {
+          "left": 0.1,
+          "right": 0.2,
+          "count": 456,
+          "avg_conf": 0.142908771849123,
+          "accuracy": 0.041666666666666664
+        },
+        {
+          "left": 0.2,
+          "right": 0.30000000000000004,
+          "count": 197,
+          "avg_conf": 0.24350101610428185,
+          "accuracy": 0.15228426395939088
+        },
+        {
+          "left": 0.30000000000000004,
+          "right": 0.4,
+          "count": 150,
+          "avg_conf": 0.3473900002241135,
+          "accuracy": 0.23333333333333334
+        },
+        {
+          "left": 0.4,
+          "right": 0.5,
+          "count": 109,
+          "avg_conf": 0.44800733945785315,
+          "accuracy": 0.3486238532110092
+        },
+        {
+          "left": 0.5,
+          "right": 0.6,
+          "count": 83,
+          "avg_conf": 0.5498216884681978,
+          "accuracy": 0.5060240963855421
+        },
+        {
+          "left": 0.6,
+          "right": 0.7000000000000001,
+          "count": 77,
+          "avg_conf": 0.6580896083410684,
+          "accuracy": 0.5584415584415584
+        },
+        {
+          "left": 0.7000000000000001,
+          "right": 0.8,
+          "count": 96,
+          "avg_conf": 0.7547854166477919,
+          "accuracy": 0.8125
+        },
+        {
+          "left": 0.8,
+          "right": 0.9,
+          "count": 185,
+          "avg_conf": 0.8545156762406633,
+          "accuracy": 0.9081081081081082
+        },
+        {
+          "left": 0.9,
+          "right": 1.0,
+          "count": 8359,
+          "avg_conf": 0.9840185188237439,
+          "accuracy": 0.9985644215815289
+        }
+      ],
+      "ece": 0.024755961820943514,
+      "brier": 0.019672239452934077,
+      "n_predictions": 9712
+    },
+    "top_confusions": [
+      {
+        "gt": "Swain",
+        "pred": "Teemo",
+        "count": 49
+      },
+      {
+        "gt": "Amumu",
+        "pred": "Brand",
+        "count": 47
+      },
+      {
+        "gt": "Locke",
+        "pred": "Akshan",
+        "count": 44
+      },
+      {
+        "gt": "Yasuo",
+        "pred": "other",
+        "count": 43
+      },
+      {
+        "gt": "Yasuo",
+        "pred": "Briar",
+        "count": 40
+      },
+      {
+        "gt": "Locke",
+        "pred": "Swain",
+        "count": 40
+      },
+      {
+        "gt": "Irelia",
+        "pred": "XinZhao",
+        "count": 40
+      },
+      {
+        "gt": "Azir",
+        "pred": "Kayle",
+        "count": 38
+      },
+      {
+        "gt": "Locke",
+        "pred": "Mel",
+        "count": 36
+      },
+      {
+        "gt": "Belveth",
+        "pred": "AurelionSol",
+        "count": 36
+      },
+      {
+        "gt": "Alistar",
+        "pred": "Nilah",
+        "count": 34
+      },
+      {
+        "gt": "Orianna",
+        "pred": "Janna",
+        "count": 34
+      },
+      {
+        "gt": "Irelia",
+        "pred": "Varus",
+        "count": 34
+      },
+      {
+        "gt": "Pyke",
+        "pred": "Mordekaiser",
+        "count": 34
+      },
+      {
+        "gt": "Pyke",
+        "pred": "Nami",
+        "count": 34
+      },
+      {
+        "gt": "Volibear",
+        "pred": "Xerath",
+        "count": 33
+      },
+      {
+        "gt": "KogMaw",
+        "pred": "Tryndamere",
+        "count": 32
+      },
+      {
+        "gt": "Nami",
+        "pred": "TahmKench",
+        "count": 32
+      },
+      {
+        "gt": "Trundle",
+        "pred": "Galio",
+        "count": 32
+      },
+      {
+        "gt": "Ornn",
+        "pred": "Veigar",
+        "count": 32
+      }
+    ],
+    "worst_classes": [
+      {
+        "class": "Lucian",
+        "ap50": 0.8295748712337541,
+        "n_gt": 28
+      },
+      {
+        "class": "Vayne",
+        "ap50": 0.8774752475247525,
+        "n_gt": 44
+      },
+      {
+        "class": "Varus",
+        "ap50": 0.8860865033871808,
+        "n_gt": 58
+      },
+      {
+        "class": "AurelionSol",
+        "ap50": 0.9059897804645947,
+        "n_gt": 63
+      },
+      {
+        "class": "Braum",
+        "ap50": 0.9108910891089109,
+        "n_gt": 34
+      },
+      {
+        "class": "Zyra",
+        "ap50": 0.91276936220174,
+        "n_gt": 71
+      },
+      {
+        "class": "Blitzcrank",
+        "ap50": 0.9136624044918152,
+        "n_gt": 60
+      },
+      {
+        "class": "Lissandra",
+        "ap50": 0.9164202134499164,
+        "n_gt": 43
+      },
+      {
+        "class": "Alistar",
+        "ap50": 0.9174253359206435,
+        "n_gt": 92
+      },
+      {
+        "class": "Kennen",
+        "ap50": 0.9178826003370769,
+        "n_gt": 44
+      },
+      {
+        "class": "Bard",
+        "ap50": 0.9203058698727016,
+        "n_gt": 36
+      },
+      {
+        "class": "Illaoi",
+        "ap50": 0.9368494541761867,
+        "n_gt": 16
+      },
+      {
+        "class": "Jinx",
+        "ap50": 0.9405940594059405,
+        "n_gt": 19
+      },
+      {
+        "class": "Mel",
+        "ap50": 0.9405940594059405,
+        "n_gt": 19
+      },
+      {
+        "class": "Taliyah",
+        "ap50": 0.9405940594059405,
+        "n_gt": 38
+      },
+      {
+        "class": "Jhin",
+        "ap50": 0.9405941535021382,
+        "n_gt": 58
+      },
+      {
+        "class": "Renata",
+        "ap50": 0.9409892048850941,
+        "n_gt": 55
+      },
+      {
+        "class": "TwistedFate",
+        "ap50": 0.9430948146340196,
+        "n_gt": 43
+      },
+      {
+        "class": "Aurora",
+        "ap50": 0.944825934206324,
+        "n_gt": 55
+      },
+      {
+        "class": "Vladimir",
+        "ap50": 0.9464350861645521,
+        "n_gt": 67
+      }
+    ]
+  },
+  "D_clean": {
+    "thresholds": {
+      "thresholds": [
+        {
+          "threshold": 0.1,
+          "tp": 7074,
+          "fp": 6413,
+          "fn": 1956,
+          "precision": 0.5245050789649292,
+          "recall": 0.7833887043189369,
+          "f1": 0.628325265355065
+        },
+        {
+          "threshold": 0.2,
+          "tp": 6391,
+          "fp": 3639,
+          "fn": 2639,
+          "precision": 0.6371884346959122,
+          "recall": 0.7077519379844961,
+          "f1": 0.6706190975865687
+        },
+        {
+          "threshold": 0.3,
+          "tp": 5848,
+          "fp": 2479,
+          "fn": 3182,
+          "precision": 0.7022937432448662,
+          "recall": 0.6476190476190476,
+          "f1": 0.6738491674828601
+        },
+        {
+          "threshold": 0.4,
+          "tp": 5382,
+          "fp": 1781,
+          "fn": 3648,
+          "precision": 0.7513611615245009,
+          "recall": 0.5960132890365448,
+          "f1": 0.6647316741802014
+        },
+        {
+          "threshold": 0.5,
+          "tp": 4903,
+          "fp": 1282,
+          "fn": 4127,
+          "precision": 0.7927243330638641,
+          "recall": 0.5429678848283499,
+          "f1": 0.644495563588564
+        },
+        {
+          "threshold": 0.6,
+          "tp": 4422,
+          "fp": 905,
+          "fn": 4608,
+          "precision": 0.8301107565233715,
+          "recall": 0.48970099667774086,
+          "f1": 0.6160061294142231
+        },
+        {
+          "threshold": 0.7,
+          "tp": 3905,
+          "fp": 615,
+          "fn": 5125,
+          "precision": 0.8639380530973452,
+          "recall": 0.4324473975636766,
+          "f1": 0.5763837638376383
+        },
+        {
+          "threshold": 0.8,
+          "tp": 3227,
+          "fp": 393,
+          "fn": 5803,
+          "precision": 0.8914364640883978,
+          "recall": 0.3573643410852713,
+          "f1": 0.510197628458498
+        },
+        {
+          "threshold": 0.9,
+          "tp": 2314,
+          "fp": 181,
+          "fn": 6716,
+          "precision": 0.9274549098196393,
+          "recall": 0.25625692137320044,
+          "f1": 0.4015618221258135
+        }
+      ],
+      "reliability": [
+        {
+          "left": 0.1,
+          "right": 0.2,
+          "count": 3457,
+          "avg_conf": 0.14185530816263844,
+          "accuracy": 0.1975701475267573
+        },
+        {
+          "left": 0.2,
+          "right": 0.30000000000000004,
+          "count": 1703,
+          "avg_conf": 0.2469284791965311,
+          "accuracy": 0.31884908984145627
+        },
+        {
+          "left": 0.30000000000000004,
+          "right": 0.4,
+          "count": 1164,
+          "avg_conf": 0.34682225090326724,
+          "accuracy": 0.40034364261168387
+        },
+        {
+          "left": 0.4,
+          "right": 0.5,
+          "count": 978,
+          "avg_conf": 0.44926339467122756,
+          "accuracy": 0.4897750511247444
+        },
+        {
+          "left": 0.5,
+          "right": 0.6,
+          "count": 858,
+          "avg_conf": 0.5504033792685795,
+          "accuracy": 0.5606060606060606
+        },
+        {
+          "left": 0.6,
+          "right": 0.7000000000000001,
+          "count": 807,
+          "avg_conf": 0.6509380420344469,
+          "accuracy": 0.6406443618339529
+        },
+        {
+          "left": 0.7000000000000001,
+          "right": 0.8,
+          "count": 900,
+          "avg_conf": 0.7500471101866828,
+          "accuracy": 0.7533333333333333
+        },
+        {
+          "left": 0.8,
+          "right": 0.9,
+          "count": 1125,
+          "avg_conf": 0.8524032887352837,
+          "accuracy": 0.8115555555555556
+        },
+        {
+          "left": 0.9,
+          "right": 1.0,
+          "count": 2495,
+          "avg_conf": 0.9649554304226128,
+          "accuracy": 0.9274549098196393
+        }
+      ],
+      "ece": 0.04274800175303319,
+      "brier": 0.17539266742947757,
+      "n_predictions": 13487
+    },
+    "top_confusions": [
+      {
+        "gt": "other",
+        "pred": "Jhin",
+        "count": 171
+      },
+      {
+        "gt": "other",
+        "pred": "Orianna",
+        "count": 147
+      },
+      {
+        "gt": "other",
+        "pred": "Milio",
+        "count": 108
+      },
+      {
+        "gt": "Volibear",
+        "pred": "Viktor",
+        "count": 101
+      },
+      {
+        "gt": "Trundle",
+        "pred": "Nilah",
+        "count": 98
+      },
+      {
+        "gt": "Volibear",
+        "pred": "Senna",
+        "count": 95
+      },
+      {
+        "gt": "other",
+        "pred": "Draven",
+        "count": 93
+      },
+      {
+        "gt": "Zilean",
+        "pred": "Viktor",
+        "count": 92
+      },
+      {
+        "gt": "Zilean",
+        "pred": "Karthus",
+        "count": 91
+      },
+      {
+        "gt": "Xerath",
+        "pred": "Gwen",
+        "count": 90
+      },
+      {
+        "gt": "Alistar",
+        "pred": "Nilah",
+        "count": 88
+      },
+      {
+        "gt": "other",
+        "pred": "Nami",
+        "count": 88
+      },
+      {
+        "gt": "Xerath",
+        "pred": "Chogath",
+        "count": 87
+      },
+      {
+        "gt": "Trundle",
+        "pred": "Alistar",
+        "count": 87
+      },
+      {
+        "gt": "Sett",
+        "pred": "TwistedFate",
+        "count": 86
+      },
+      {
+        "gt": "Velkoz",
+        "pred": "Briar",
+        "count": 86
+      },
+      {
+        "gt": "Zaahen",
+        "pred": "JarvanIV",
+        "count": 84
+      },
+      {
+        "gt": "Mordekaiser",
+        "pred": "Pyke",
+        "count": 83
+      },
+      {
+        "gt": "Mordekaiser",
+        "pred": "Akshan",
+        "count": 82
+      },
+      {
+        "gt": "Aatrox",
+        "pred": "Nilah",
+        "count": 82
+      }
+    ],
+    "worst_classes": [
+      {
+        "class": "Rammus",
+        "ap50": 0.38613861386138615,
+        "n_gt": 39
+      },
+      {
+        "class": "Kennen",
+        "ap50": 0.4529433279783456,
+        "n_gt": 44
+      },
+      {
+        "class": "Draven",
+        "ap50": 0.5607354950322437,
+        "n_gt": 36
+      },
+      {
+        "class": "Fiora",
+        "ap50": 0.5742574257425742,
+        "n_gt": 85
+      },
+      {
+        "class": "AurelionSol",
+        "ap50": 0.5803525168765199,
+        "n_gt": 63
+      },
+      {
+        "class": "Kindred",
+        "ap50": 0.624776009797531,
+        "n_gt": 65
+      },
+      {
+        "class": "Briar",
+        "ap50": 0.6259339449022738,
+        "n_gt": 55
+      },
+      {
+        "class": "Mel",
+        "ap50": 0.6397774299254849,
+        "n_gt": 19
+      },
+      {
+        "class": "Blitzcrank",
+        "ap50": 0.7022053793050719,
+        "n_gt": 60
+      },
+      {
+        "class": "Aphelios",
+        "ap50": 0.7276906341415078,
+        "n_gt": 33
+      },
+      {
+        "class": "Lucian",
+        "ap50": 0.7362858156669272,
+        "n_gt": 28
+      },
+      {
+        "class": "Gragas",
+        "ap50": 0.7382088663999564,
+        "n_gt": 62
+      },
+      {
+        "class": "Irelia",
+        "ap50": 0.7568683409114146,
+        "n_gt": 93
+      },
+      {
+        "class": "Lillia",
+        "ap50": 0.7595170929253218,
+        "n_gt": 65
+      },
+      {
+        "class": "Taliyah",
+        "ap50": 0.7667858261917668,
+        "n_gt": 38
+      },
+      {
+        "class": "Leblanc",
+        "ap50": 0.7757530147279985,
+        "n_gt": 34
+      },
+      {
+        "class": "Leona",
+        "ap50": 0.7821782178217822,
+        "n_gt": 46
+      },
+      {
+        "class": "Pantheon",
+        "ap50": 0.783045000396905,
+        "n_gt": 19
+      },
+      {
+        "class": "Akshan",
+        "ap50": 0.7984786972091522,
+        "n_gt": 32
+      },
+      {
+        "class": "Tryndamere",
+        "ap50": 0.7998828729026749,
+        "n_gt": 10
+      }
+    ]
+  },
+  "D_all": {
+    "thresholds": {
+      "thresholds": [
+        {
+          "threshold": 0.1,
+          "tp": 5641,
+          "fp": 10287,
+          "fn": 3389,
+          "precision": 0.354156202913109,
+          "recall": 0.6246954595791805,
+          "f1": 0.4520394262360766
+        },
+        {
+          "threshold": 0.2,
+          "tp": 5061,
+          "fp": 4693,
+          "fn": 3969,
+          "precision": 0.518864055771991,
+          "recall": 0.5604651162790698,
+          "f1": 0.5388628620102214
+        },
+        {
+          "threshold": 0.3,
+          "tp": 4631,
+          "fp": 2650,
+          "fn": 4399,
+          "precision": 0.6360390056310946,
+          "recall": 0.5128460686600221,
+          "f1": 0.5678376555698609
+        },
+        {
+          "threshold": 0.4,
+          "tp": 4232,
+          "fp": 1625,
+          "fn": 4798,
+          "precision": 0.7225542086392351,
+          "recall": 0.46866002214839425,
+          "f1": 0.5685497413851011
+        },
+        {
+          "threshold": 0.5,
+          "tp": 3866,
+          "fp": 1037,
+          "fn": 5164,
+          "precision": 0.7884968386702019,
+          "recall": 0.4281284606866002,
+          "f1": 0.5549415057776502
+        },
+        {
+          "threshold": 0.6,
+          "tp": 3469,
+          "fp": 627,
+          "fn": 5561,
+          "precision": 0.846923828125,
+          "recall": 0.3841638981173865,
+          "f1": 0.5285692518665245
+        },
+        {
+          "threshold": 0.7,
+          "tp": 3008,
+          "fp": 343,
+          "fn": 6022,
+          "precision": 0.8976424947776783,
+          "recall": 0.33311184939091915,
+          "f1": 0.4859058234391406
+        },
+        {
+          "threshold": 0.8,
+          "tp": 2500,
+          "fp": 160,
+          "fn": 6530,
+          "precision": 0.9398496240601504,
+          "recall": 0.2768549280177187,
+          "f1": 0.42771599657827203
+        },
+        {
+          "threshold": 0.9,
+          "tp": 1652,
+          "fp": 51,
+          "fn": 7378,
+          "precision": 0.9700528479154433,
+          "recall": 0.18294573643410852,
+          "f1": 0.3078356470697848
+        }
+      ],
+      "reliability": [
+        {
+          "left": 0.1,
+          "right": 0.2,
+          "count": 6174,
+          "avg_conf": 0.13940607386502124,
+          "accuracy": 0.09394233884029803
+        },
+        {
+          "left": 0.2,
+          "right": 0.30000000000000004,
+          "count": 2473,
+          "avg_conf": 0.2440958351885024,
+          "accuracy": 0.17387788111605337
+        },
+        {
+          "left": 0.30000000000000004,
+          "right": 0.4,
+          "count": 1424,
+          "avg_conf": 0.34540568796520155,
+          "accuracy": 0.28019662921348315
+        },
+        {
+          "left": 0.4,
+          "right": 0.5,
+          "count": 954,
+          "avg_conf": 0.4489701260935585,
+          "accuracy": 0.3836477987421384
+        },
+        {
+          "left": 0.5,
+          "right": 0.6,
+          "count": 807,
+          "avg_conf": 0.547022305161241,
+          "accuracy": 0.4919454770755886
+        },
+        {
+          "left": 0.6,
+          "right": 0.7000000000000001,
+          "count": 745,
+          "avg_conf": 0.6483187927495713,
+          "accuracy": 0.6187919463087248
+        },
+        {
+          "left": 0.7000000000000001,
+          "right": 0.8,
+          "count": 691,
+          "avg_conf": 0.7509144712805575,
+          "accuracy": 0.7351664254703328
+        },
+        {
+          "left": 0.8,
+          "right": 0.9,
+          "count": 957,
+          "avg_conf": 0.8520517246476536,
+          "accuracy": 0.8861024033437827
+        },
+        {
+          "left": 0.9,
+          "right": 1.0,
+          "count": 1703,
+          "avg_conf": 0.9573683501409911,
+          "accuracy": 0.9700528479154433
+        }
+      ],
+      "ece": 0.04652385108990548,
+      "brier": 0.13064291698013275,
+      "n_predictions": 15928
+    },
+    "top_confusions": [
+      {
+        "gt": "other",
+        "pred": "Jhin",
+        "count": 117
+      },
+      {
+        "gt": "Kassadin",
+        "pred": "other",
+        "count": 83
+      },
+      {
+        "gt": "Volibear",
+        "pred": "Vex",
+        "count": 82
+      },
+      {
+        "gt": "Irelia",
+        "pred": "other",
+        "count": 80
+      },
+      {
+        "gt": "Zilean",
+        "pred": "Viktor",
+        "count": 78
+      },
+      {
+        "gt": "other",
+        "pred": "Morgana",
+        "count": 77
+      },
+      {
+        "gt": "Orianna",
+        "pred": "Jhin",
+        "count": 70
+      },
+      {
+        "gt": "Zaahen",
+        "pred": "JarvanIV",
+        "count": 68
+      },
+      {
+        "gt": "Trundle",
+        "pred": "Shen",
+        "count": 67
+      },
+      {
+        "gt": "Sett",
+        "pred": "other",
+        "count": 67
+      },
+      {
+        "gt": "Darius",
+        "pred": "other",
+        "count": 66
+      },
+      {
+        "gt": "Zilean",
+        "pred": "Rengar",
+        "count": 65
+      },
+      {
+        "gt": "Velkoz",
+        "pred": "other",
+        "count": 65
+      },
+      {
+        "gt": "Orianna",
+        "pred": "other",
+        "count": 63
+      },
+      {
+        "gt": "Nami",
+        "pred": "Viktor",
+        "count": 62
+      },
+      {
+        "gt": "Irelia",
+        "pred": "RekSai",
+        "count": 62
+      },
+      {
+        "gt": "MissFortune",
+        "pred": "other",
+        "count": 62
+      },
+      {
+        "gt": "Kassadin",
+        "pred": "Trundle",
+        "count": 62
+      },
+      {
+        "gt": "Caitlyn",
+        "pred": "Sylas",
+        "count": 61
+      },
+      {
+        "gt": "Mordekaiser",
+        "pred": "Hecarim",
+        "count": 61
+      }
+    ],
+    "worst_classes": [
+      {
+        "class": "Kindred",
+        "ap50": 0.04207920792079208,
+        "n_gt": 65
+      },
+      {
+        "class": "Lucian",
+        "ap50": 0.12401283725240418,
+        "n_gt": 28
+      },
+      {
+        "class": "Katarina",
+        "ap50": 0.12871287128712872,
+        "n_gt": 47
+      },
+      {
+        "class": "Maokai",
+        "ap50": 0.13792933268763205,
+        "n_gt": 54
+      },
+      {
+        "class": "Taliyah",
+        "ap50": 0.14475821208494474,
+        "n_gt": 38
+      },
+      {
+        "class": "Shaco",
+        "ap50": 0.2145214521452145,
+        "n_gt": 52
+      },
+      {
+        "class": "AurelionSol",
+        "ap50": 0.22806265759090455,
+        "n_gt": 63
+      },
+      {
+        "class": "Swain",
+        "ap50": 0.26143328618576145,
+        "n_gt": 83
+      },
+      {
+        "class": "Draven",
+        "ap50": 0.2656901564823828,
+        "n_gt": 36
+      },
+      {
+        "class": "Zoe",
+        "ap50": 0.29498934641674773,
+        "n_gt": 54
+      },
+      {
+        "class": "Graves",
+        "ap50": 0.32524752475247526,
+        "n_gt": 58
+      },
+      {
+        "class": "Kennen",
+        "ap50": 0.3380327163151098,
+        "n_gt": 44
+      },
+      {
+        "class": "Kalista",
+        "ap50": 0.3495049504950495,
+        "n_gt": 55
+      },
+      {
+        "class": "Blitzcrank",
+        "ap50": 0.3582577070616841,
+        "n_gt": 60
+      },
+      {
+        "class": "Fiora",
+        "ap50": 0.3843913803145021,
+        "n_gt": 85
+      },
+      {
+        "class": "Aphelios",
+        "ap50": 0.4028233363559127,
+        "n_gt": 33
+      },
+      {
+        "class": "other",
+        "ap50": 0.4159392625197896,
+        "n_gt": 313
+      },
+      {
+        "class": "TahmKench",
+        "ap50": 0.4296727964767512,
+        "n_gt": 20
+      },
+      {
+        "class": "Mel",
+        "ap50": 0.43203676458609597,
+        "n_gt": 19
+      },
+      {
+        "class": "Ahri",
+        "ap50": 0.432982858725433,
+        "n_gt": 19
+      }
+    ]
+  }
+}

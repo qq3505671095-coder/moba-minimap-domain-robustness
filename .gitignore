@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.pt
+*.pth
+*.onnx
+*.mp4
+.venv/
+venv/
+data/
+controlled_data/
+runs/
+experiments/preds/
+*.log
