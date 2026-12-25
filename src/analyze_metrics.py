@@ -122,6 +122,8 @@ def prepare_bootstrap_components(gt_all, pr_all, meta_all, threshold=0.5):
 
 def bootstrap_map50(per_scene, n_boot=200, seed=20261225):
     scene_ids = sorted(per_scene)
+    if n_boot <= 0:
+        return None
     rng = random.Random(seed)
     values = []
     for _ in range(n_boot):
@@ -150,39 +152,14 @@ def bootstrap_map50(per_scene, n_boot=200, seed=20261225):
                 aps.append(ap)
         values.append(float(np.mean(aps)))
     values = np.array(values)
+    std = float(values.std(ddof=1)) if len(values) > 1 else 0.0
     return {
         "n_boot": n_boot,
         "mean": float(values.mean()),
         "ci_low": float(np.percentile(values, 2.5)),
         "ci_high": float(np.percentile(values, 97.5)),
-        "std": float(values.std(ddof=1)),
+        "std": std,
     }
-
-
-def match_predictions(gt: np.ndarray, pred: np.ndarray, conf: float, iou_thr=0.5):
-    """返回按置信度贪心匹配后的 tp/fp 标签及位置匹配结果。"""
-    selected = pred[pred[:, 1] >= conf] if len(pred) else pred
-    if not len(selected):
-        return selected, np.zeros(0, dtype=np.int8), []
-    order = np.argsort(-selected[:, 1])
-    selected = selected[order]
-    matched = np.zeros(len(gt), dtype=bool)
-    tp = np.zeros(len(selected), dtype=np.int8)
-    location_pairs = []
-    ious = iou_matrix(selected[:, 2:], gt[:, 1:]) if len(gt) else np.zeros((len(selected), 0))
-    for idx, box in enumerate(selected):
-        same = np.where((gt[:, 0] == box[0]) & ~matched)[0]
-        best_same = same[np.argmax(ious[idx, same])] if len(same) else None
-        if best_same is not None and ious[idx, best_same] >= iou_thr:
-            tp[idx] = 1
-            matched[best_same] = True
-            continue
-        if len(gt):
-            best_any = int(np.argmax(ious[idx]))
-            if ious[idx, best_any] >= iou_thr:
-                location_pairs.append((int(gt[best_any, 0]), int(box[0]), float(box[1])))
-    fp = (tp == 0).astype(np.int8)
-    return selected, tp, location_pairs, fp
 
 
 def threshold_and_calibration(gt_all, pr_all):
@@ -332,11 +309,14 @@ def per_class_ap50(gt_all, pr_all, class_names):
             confs.append(pred_cls[:, 1])
             tps.append(tp)
             fps.append(1 - tp)
-        conf = np.concatenate(confs)
-        tp = np.concatenate(tps)
-        fp = np.concatenate(fps)
-        order = np.argsort(-conf)
-        ap = ap_101(tp[order], fp[order], n_gt)
+        if not confs:
+            ap = 0.0
+        else:
+            conf = np.concatenate(confs)
+            tp = np.concatenate(tps)
+            fp = np.concatenate(fps)
+            order = np.argsort(-conf)
+            ap = ap_101(tp[order], fp[order], n_gt)
         aps.append({"class": name, "ap50": float(ap), "n_gt": int(n_gt)})
     return sorted(aps, key=lambda row: row["ap50"])
 
@@ -374,10 +354,11 @@ def main():
             summary = summarize(gt_all, pr_all, info_all, meta_all)
             summary.update({"run": run, "condition": condition})
             if condition in ("clean", "all"):
-                components = prepare_bootstrap_components(gt_all, pr_all, meta_all, threshold=0.5)
-                summary["mAP50_ci95"] = bootstrap_map50(
-                    components, n_boot=args.bootstrap, seed=20261225
-                )
+                if args.bootstrap > 0:
+                    components = prepare_bootstrap_components(gt_all, pr_all, meta_all, threshold=0.5)
+                    summary["mAP50_ci95"] = bootstrap_map50(
+                        components, n_boot=args.bootstrap, seed=20261225
+                    )
             records.append(summary)
             print(json.dumps(summary, ensure_ascii=False))
 

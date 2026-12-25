@@ -28,6 +28,12 @@ def setup_font() -> None:
             name = font_manager.FontProperties(fname=str(path)).get_name()
             plt.rcParams["font.family"] = name
             break
+    else:
+        available = {font.name for font in font_manager.fontManager.ttflist}
+        for family in ["Noto Sans CJK SC", "Noto Sans CJK JP", "WenQuanYi Micro Hei", "SimHei", "Microsoft YaHei"]:
+            if family in available:
+                plt.rcParams["font.family"] = family
+                break
     plt.rcParams["axes.unicode_minus"] = False
 
 
@@ -121,7 +127,14 @@ def find_example(source_root: Path, sample_id: str | None = None):
             if best is None or score > best[0]:
                 best = (score, path.stem, str(hero["name"]))
     if best is None:
-        raise RuntimeError("No suitable example frame found")
+        # Fallback for tiny smoke-test datasets without an ideal centered hero.
+        for path in paths:
+            meta = json.loads(path.read_text(encoding="utf-8"))
+            heroes = [hero for hero in meta["heroes"] if int(hero["occ_level"]) != 3]
+            if heroes:
+                hero = heroes[0]
+                return path.stem, str(hero["name"])
+        raise RuntimeError("No labelled example frame found")
     return best[1], best[2]
 
 
@@ -377,6 +390,8 @@ def main() -> None:
     make_tracking(out, Path(args.tracking))
     legacy = Path(args.legacy_figure)
     image = cv2.imread(str(legacy))
+    if image is None:
+        raise FileNotFoundError(f"Could not read legacy figure: {legacy}")
     cv2.imwrite(str(out / "fig08_qualitative.png"), image)
     print(json.dumps({"out": str(out), "example_sample": sample_id, "example_hero": hero_name}, ensure_ascii=False))
 

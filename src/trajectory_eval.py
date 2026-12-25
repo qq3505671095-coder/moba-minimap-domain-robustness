@@ -210,6 +210,8 @@ def evaluate_condition(
     conf: float,
     iou_thr: float = 0.5,
     ema_alpha: float = 0.5,
+    max_gap: int = 2,
+    base_gate: float = 28.0,
 ):
     payload = json.loads(pred_path.read_text(encoding="utf-8"))
     preds = payload["preds"]
@@ -239,7 +241,13 @@ def evaluate_condition(
             for item in gt:
                 gt_centers_by_sid[(sid, str(item["hero_id"]))] = item["center"]
 
-        records = associate_scene(frames, conf=conf, ema_alpha=ema_alpha)
+        records = associate_scene(
+            frames,
+            conf=conf,
+            max_gap=max_gap,
+            base_gate=base_gate,
+            ema_alpha=ema_alpha,
+        )
         detections_total += len(records)
         matched = [item for item in records if item["is_tp"]]
         matched_total += len(matched)
@@ -309,8 +317,8 @@ def evaluate_condition(
         "scenes": len(scene_to_sids),
         "conf_threshold": conf,
         "nms_iou": 0.5,
-        "max_gap": 2,
-        "base_gate_px": 28.0,
+        "max_gap": max_gap,
+        "base_gate_px": base_gate,
         "detections": int(detections_total),
         "matched_detections": int(matched_total),
         "detection_match_rate": float(matched_total / max(detections_total, 1)),
@@ -348,6 +356,8 @@ def main() -> None:
     parser.add_argument("--pred-dir", required=True)
     parser.add_argument("--out", required=True)
     parser.add_argument("--conf", type=float, default=0.25)
+    parser.add_argument("--max-gap", type=int, default=2)
+    parser.add_argument("--base-gate", type=float, default=28.0)
     args = parser.parse_args()
 
     source_root = Path(args.source_root)
@@ -367,7 +377,14 @@ def main() -> None:
             else:
                 root, split = controlled_root, condition
                 pred_path = pred_dir / f"{run}_{condition}.json"
-            result = evaluate_condition(root, split, pred_path, conf=args.conf)
+            result = evaluate_condition(
+                root,
+                split,
+                pred_path,
+                conf=args.conf,
+                max_gap=args.max_gap,
+                base_gate=args.base_gate,
+            )
             result.update({"run": run, "condition": condition})
             records.append(result)
             print(json.dumps(result, ensure_ascii=False))

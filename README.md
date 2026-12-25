@@ -53,6 +53,8 @@
 ├── samples/
 │   ├── syn_test_0088_00_clean.png / .txt / .json
 │   └── syn_test_0088_00_all.png / .txt / .json
+├── tests/
+│   └── smoke_test.py
 ├── src/
 │   ├── generate.py
 │   ├── prepare.py
@@ -110,7 +112,7 @@ python src/analyze_metrics.py \
   --original-runs runs \
   --pred-dir experiments/preds \
   --out experiments/metrics \
-  --bootstrap 50
+  --bootstrap 200
 ```
 
 ### 4. 轨迹关联与 EMA
@@ -131,6 +133,34 @@ python src/trajectory_eval.py \
 
 `src/make_final_figures.py` 可根据本地数据和 `experiments/` 结果重建论文中的 8 幅图；字体、路径等参数见脚本头部注释。`figures/` 已随仓库给出成品。
 
+### 6. 自检与烟雾测试
+
+仓库自带不依赖完整数据与权重的端到端烟雾测试：
+
+```bash
+python tests/smoke_test.py
+```
+
+它会临时生成 10 个伪英雄素材与 1 场景小数据，实际执行 `generate.py → prepare.py →
+make_controlled_degradations.py → evaluate.py → analyze_metrics.py → trajectory_eval.py →
+visualize.py → make_final_figures.py`，并检查 18 条受控指标记录、18 条轨迹记录和 8 幅图是否产出。
+该测试只需要 `numpy`、`opencv-python`、`scipy`、`matplotlib`、`Pillow` 与 `PyYAML`，不依赖
+`torch`、`ultralytics` 或模型权重。
+
+模型相关入口可以用真实本地权重单独检查：
+
+```bash
+python src/train.py --config configs/baseline.yaml --run smoke_train --data data/synth --val data/synth \
+  --model yolov8n.pt --epochs 1 --batch 2 --imgsz 512
+python src/predict.py --weights runs/smoke_train/weights/best.pt --root data/synth --split test \
+  --out runs/smoke_train/pred_test.json --imgsz 512
+python src/evaluate.py --pred runs/smoke_train/pred_test.json --out runs/smoke_train/metrics_test.json
+```
+
+本文实际在本地完成了上述 `train.py → predict.py → evaluate.py` 冒烟运行，并分别跑通了
+`template_match.py`、`make_result_figure.py`、`visualize.py`、`collect_results.py` 与
+`download_assets.py`（DataDragon 16.23.1 素材下载）。
+
 ## 数据与素材说明
 
 - 合成数据由 Riot Games DataDragon 16.23.1 的英雄头像与召唤师峡谷底图程序化生成；DataDragon 原始素材与生成图像的再分发应遵循 Riot 的相应条款。
@@ -139,4 +169,4 @@ python src/trajectory_eval.py \
 
 ## 局限
 
-本研究仅覆盖合成与合成退化数据，不声称真实录屏性能；退化参数是录屏压缩、界面缩放、模糊和色调变化的参数化近似。完整数据规模、场景级 bootstrap 重采样次数、模型权重与更多随机种子可在本地数据补齐后继续扩展。
+本研究仅覆盖合成与合成退化数据，不声称真实录屏性能；退化参数是录屏压缩、界面缩放、模糊和色调变化的参数化近似。完整数据规模、更高次数的场景级 bootstrap、模型权重与更多随机种子可在本地数据补齐后继续扩展。

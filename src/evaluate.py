@@ -10,8 +10,6 @@ import os
 
 import numpy as np
 
-from predict import nms_xyxy  # noqa: F401  (统一工具)
-
 OTHER = "other"
 
 

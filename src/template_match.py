@@ -13,8 +13,6 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import fft
 
-from predict import nms_xyxy
-
 FFT_WORKERS = max(1, min(4, (os.cpu_count() or 4) - 4))  # 限制线程数，避免与训练的数据加载争抢 CPU
 
 

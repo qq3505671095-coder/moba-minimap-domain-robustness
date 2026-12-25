@@ -52,6 +52,7 @@ class Infer:
         # 一次空跑以构建 predictor（letterbox/设备/精度等状态）
         self.model.predict(np.zeros((64, 64, 3), np.uint8), imgsz=imgsz, conf=conf, iou=iou, max_det=max_det, verbose=False)
         self.p = self.model.predictor
+        self.device = next(self.model.model.parameters()).device
         self.nc = len(self.model.names)
 
     def __call__(self, im):
@@ -79,7 +80,7 @@ class Infer:
                 x[:, [1, 3]] *= imt.shape[2]
             x[:, :4] = ops.scale_boxes(imt.shape[2:], x[:, :4], im.shape[:2])
             arr = torch.cat([x[:, 5:6], x[:, 4:5], x[:, :4]], 1).float().cpu().numpy()
-        if torch.cuda.is_available():
+        if self.device.type == "cuda":
             torch.cuda.synchronize()
         return arr, (time.perf_counter() - t0) * 1000
 
@@ -114,7 +115,7 @@ def predict_sliced(infer, im, imgsz, conf, n=2, overlap=0.4):
                 a[:, 4] += x0
                 a[:, 5] += y0
                 out.append(a)
-    if torch.cuda.is_available():
+    if getattr(infer, "device", torch.device("cpu")).type == "cuda":
         torch.cuda.synchronize()
     lat = (time.perf_counter() - t0) * 1000
     if not out:
@@ -156,8 +157,13 @@ def main():
         if k >= args.warmup:
             lat.append(ms)
         preds[nm[:-4]] = a.round(4).tolist()
+    device_label = (
+        torch.cuda.get_device_name(infer.device)
+        if infer.device.type == "cuda"
+        else str(infer.device)
+    )
     lat_ms = {"median": float(np.median(lat)), "mean": float(np.mean(lat)), "p95": float(np.percentile(lat, 95)),
-              "n": len(lat), "device": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu"}
+              "n": len(lat), "device": device_label}
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     json.dump({"weights": args.weights, "split": args.split, "root": args.root, "imgsz": args.imgsz,
                "slices": args.slices, "conf": args.conf, "latency_ms": lat_ms, "preds": preds},
